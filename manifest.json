@@ -1,7 +1,7 @@
 {
   "name": "Habits – Entwicklung & Ziele",
   "short_name": "Habits",
-  "description": "Gewohnheiten täglich und wöchentlich abhaken.",
+  "description": "Tägliches Belohnungskonto: Gewohnheiten abhaken und Euro sehen.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
