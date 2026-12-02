@@ -8,7 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Habits">
-<meta name="description" content="Gewohnheiten täglich und wöchentlich abhaken.">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="description" content="Tägliches Belohnungskonto: Gewohnheiten abhaken und Euro sehen.">
 <title>Habits</title>
 <style>
 :root,html[data-theme="dark"]{
@@ -89,7 +90,7 @@ main{padding:4px 12px calc(110px + env(safe-area-inset-bottom))}
 .empty .big{width:56px;height:56px;color:var(--faint)}
 .empty p{font-size:17px;margin:14px 0 22px}
 .empty.small{padding:30px 16px;font-size:14.5px}
-.fab{position:fixed;right:max(18px,calc(50% - 342px));bottom:calc(22px + env(safe-area-inset-bottom));z-index:30;width:62px;height:62px;border-radius:20px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.fab{position:fixed;left:max(18px,calc(50% - 342px));bottom:calc(22px + env(safe-area-inset-bottom));z-index:30;width:62px;height:62px;border-radius:20px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
 .fab svg{width:30px;height:30px;stroke-width:2.6}
 .fab:active{transform:scale(.94)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--card2);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
@@ -164,6 +165,40 @@ h3{font-size:15px;margin:20px 0 6px}
 .actions{display:flex;gap:8px;align-items:center;margin-top:22px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:80;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:all .2s;white-space:pre-line}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.stickytop{position:sticky;top:calc(118px + env(safe-area-inset-top));z-index:6;background:var(--bg);padding-bottom:2px}
+.daynav{display:flex;align-items:center;gap:2px;margin:2px 0 8px}
+.daynav .sumlabel{flex:1;min-width:0;text-align:center}
+.daynav .sumlabel b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.daynav .tb{flex:none}
+.tb:disabled{opacity:.28}
+.todaylink{display:block;margin:1px auto 0;color:var(--accent);font-weight:600;font-size:13px;padding:2px 8px}
+.money{color:var(--ok)}
+.copybtn{margin:0 0 8px}
+.tplbtn{margin:0 0 12px}
+.btn.quiet{background:transparent;border:1px dashed var(--line);color:var(--muted);font-weight:600;min-height:40px}
+.btn.quiet:hover{color:var(--text);border-color:var(--faint)}
+.hrow.simple{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 0}
+.hrow.simple .hhead{flex:1;margin:0;min-width:0}
+.hrow.simple .hname{min-height:44px;gap:8px}
+.hrow.simple .grip{width:28px;height:40px}
+.hrow.simple .ht{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+.hrow.simple .ht b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.hrow.simple .ht small{display:inline;white-space:nowrap}
+.hrow.simple.hit{box-shadow:inset 3px 0 0 var(--c)}
+.ht small.earned{color:var(--ok)}
+.tick{width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:var(--empty);display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted);touch-action:manipulation}
+.tick.on{background:var(--c);border-color:var(--c);color:var(--oncolor)}
+.tick .ck{width:22px;height:22px;stroke-width:3}
+.tick .frac{font-size:12px;font-weight:700;color:var(--text)}
+.editmini{width:32px;height:40px;border-radius:10px;color:var(--faint);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.editmini:hover{color:var(--text);background:var(--card2)}
+.editmini svg{width:16px;height:16px}
+.stepmini{display:flex;align-items:center;gap:4px;flex:none;user-select:none}
+.stepmini button{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.stepmini button:disabled{opacity:.35}
+.stepmini b{min-width:26px;text-align:center;font-size:18px}
+.flip{transform:scaleX(-1)}
+.ta.short{min-height:140px}
 @media (min-width:640px){
   .topbar{padding-left:20px;padding-right:20px}
   main{padding-left:20px;padding-right:20px}
@@ -171,6 +206,8 @@ h3{font-size:15px;margin:20px 0 6px}
   .ghead .gsp{display:block;flex:1}
   .ghead .cells{width:calc(7 * 46px + 6 * 6px)}
   .hrow{display:flex;align-items:center;gap:10px;padding:8px 12px}
+  .hrow.simple{padding:6px 10px 6px 2px}
+  .hrow.simple .hhead{margin:0}
   .hhead{flex:1;margin:0 0 0 -8px}
   .hrow .cells{width:calc(7 * 46px + 6 * 6px);flex:none}
   .cell{height:44px}
@@ -202,11 +239,23 @@ var UIKEY = "entwicklung-ziele-ui4";
 var BACKUP_V3 = "entwicklung-ziele-v3-backup";
 var SCHEMA = 4;
 var APP_URL = "https://andersalexanderthomasson.github.io/ziele/";
-var VERSION = "4.0";
+var VERSION = "5.0";
 var WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 var WDL = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 var ICAL_WD = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 var PALETTE = ["#ef4444", "#f97316", "#f59e0b", "#eab308", "#84cc16", "#22c55e", "#14b8a6", "#06b6d4", "#3b82f6", "#6366f1", "#a855f7", "#ec4899"];
+/* Feste Startliste fürs tägliche Belohnungskonto. Der letzte Punkt ist ein Zähler. */
+var REWARD_TEMPLATE = [
+  {id:"h_tpl_kinder", title:"Spielen Kinder", icon:"users", color:"#22c55e"},
+  {id:"h_tpl_schlaf", title:"Schlaf", icon:"bed", color:"#6366f1"},
+  {id:"h_tpl_sport", title:"Sport", icon:"dumbbell", color:"#ef4444"},
+  {id:"h_tpl_meditation", title:"Meditation", icon:"lotus", color:"#a855f7"},
+  {id:"h_tpl_charting", title:"Charting Routine", icon:"chart", color:"#3b82f6"},
+  {id:"h_tpl_essen", title:"Gesundes/Maßvolles Essen", icon:"apple", color:"#84cc16"},
+  {id:"h_tpl_ruhig", title:"Ruhig bleiben", icon:"smile", color:"#14b8a6"},
+  {id:"h_tpl_x", title:"X maximal 30 min", icon:"phone", color:"#f59e0b"},
+  {id:"h_tpl_task", title:"Privaten Task erledigt", icon:"briefcase", color:"#06b6d4", counter:true}
+];
 
 /* ---------- Symbole (24er-Raster, Kontur) ---------- */
 var ICONS = {
@@ -289,6 +338,8 @@ function normHabit(h, i){
   h.title = String(h.title || "Gewohnheit");
   h.kind = h.kind === "week" ? "week" : "day";
   h.target = clampInt(h.target, 1, 99, 1);
+  h.reward = clampInt(h.reward, 0, 999, 5);
+  h.counter = !!h.counter;
   if(PALETTE.indexOf(h.color) < 0 && !/^#[0-9a-f]{6}$/i.test(h.color || "")) h.color = PALETTE[(i || 0) % PALETTE.length];
   if(!ICONS[h.icon]) h.icon = "check";
   var r = h.reminder || {};
@@ -350,24 +401,28 @@ function migrate(d){
 /* ---------- Speicher ---------- */
 var S, UI, CNT = null;
 function load(){
-  var raw = null;
-  try { raw = localStorage.getItem(KEY); } catch(e) {}
+  var raw = null, had = false, schemaChanged = false;
+  try { raw = localStorage.getItem(KEY); had = raw !== null; } catch(e) {}
   S = null;
   if(raw){
     try {
       var old = JSON.parse(raw);
-      if(old && old.schema < 4){ try { localStorage.setItem(BACKUP_V3, raw); } catch(e2) {} }
+      if(old && typeof old.schema === "number" && old.schema < 4){ try { localStorage.setItem(BACKUP_V3, raw); } catch(e2) {} }
       S = migrate(old);
-      if(old.schema !== SCHEMA) save();
+      schemaChanged = !old || old.schema !== SCHEMA;
     } catch(e) { S = null; }
   }
-  if(!S){ S = blank(); save(); }
+  if(!S) S = blank();
+  /* Leerer Speicher: die 9 Belohnungs-Habits direkt laden. Bestehende Listen bleiben unangetastet. */
+  if(!had) applyRewardTemplate();
+  else if(schemaChanged) save();
   try { UI = JSON.parse(localStorage.getItem(UIKEY) || "{}") || {}; } catch(e) { UI = {}; }
   if(UI.mode !== "week") UI.mode = "day";
   if(UI.theme !== "light") UI.theme = "dark";
   UI.fired = UI.fired && typeof UI.fired === "object" ? UI.fired : {};
   UI.view = "list";
   UI.today = todayISO();
+  UI.focus = UI.today;
   CNT = null;
 }
 function save(){ CNT = null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) { toast("Speichern fehlgeschlagen: " + e.message); } }
@@ -382,11 +437,98 @@ function setCount(hid, key, n){
   for(var i = 0; i < S.counts.length; i++){ if(S.counts[i].id === id){ S.counts[i].n = n; S.counts[i].updatedAt = now; delete S.counts[i].deleted; save(); return; } }
   S.counts.push({id:id, habitId:hid, key:key, n:n, updatedAt:now}); save();
 }
-function isDone(h, key){ return countOf(h.id, key) >= h.target; }
-/* Tippen: +1, nach Erreichen des Ziels wieder 0 */
-function tapCount(hid, key){ var h = habitById(hid); if(!h) return 0; var n = countOf(hid, key), nx = n >= h.target ? 0 : n + 1; setCount(hid, key, nx); return nx; }
+function isDone(h, key){ var n = countOf(h.id, key); return h.counter ? n > 0 : n >= h.target; }
+/* Tippen: +1, nach Erreichen des Ziels wieder 0. Zähler laufen weiter (bis 999). */
+function tapCount(hid, key){
+  var h = habitById(hid); if(!h) return 0;
+  var n = countOf(hid, key);
+  var nx = h.counter ? Math.min(999, n + 1) : (n >= h.target ? 0 : n + 1);
+  setCount(hid, key, nx); return nx;
+}
 function decCount(hid, key){ var n = countOf(hid, key); if(n > 0) setCount(hid, key, n - 1); return Math.max(0, n - 1); }
-function targetLabel(h){ return h.kind === "week" ? (h.target === 1 ? "1× pro Woche" : h.target + "× pro Woche") : (h.target === 1 ? "täglich" : h.target + "× täglich"); }
+function targetLabel(h){ return h.kind === "week" ? (h.target === 1 ? "1× pro Woche" : h.target + "× pro Woche") : (h.counter ? "Zähler" : (h.target === 1 ? "täglich" : h.target + "× täglich")); }
+function habitReward(h){ return clampInt(h && h.reward, 0, 999, 5); }
+function euro(n){
+  n = Math.round((+n || 0) * 100) / 100;
+  if(Math.abs(n - Math.round(n)) < 1e-9) return Math.round(n) + " €";
+  return n.toFixed(2).replace(".", ",") + " €";
+}
+function earnedUnits(h, key){
+  var n = countOf(h.id, key);
+  if(h.counter) return n;
+  var t = h.target || 1;
+  return n > t ? t : n;
+}
+function moneyOf(h, key){ return earnedUnits(h, key) * habitReward(h); }
+function periodStats(kind, key){
+  var hs = habitsOf(kind), euros = 0, done = 0;
+  hs.forEach(function(x){ euros += moneyOf(x, key); if(isDone(x, key)) done++; });
+  return {euros:euros, done:done, total:hs.length};
+}
+/* Lebende Gewohnheit zur Vorlage: zuerst stabile Id, sonst gleicher Titel (kein Duplikat). */
+function matchTemplate(t){
+  var deletedId = null, titled = null, i, h;
+  for(i = 0; i < S.habits.length; i++){
+    h = S.habits[i];
+    if(h.id === t.id){ if(!h.deleted) return {h:h, how:"id"}; deletedId = h; }
+    else if(!h.deleted && h.kind !== "week" && String(h.title || "").trim() === t.title && !titled) titled = h;
+  }
+  if(titled) return {h:titled, how:"title"};
+  if(deletedId) return {h:deletedId, how:"deleted"};
+  return null;
+}
+function templateReady(){
+  for(var i = 0; i < REWARD_TEMPLATE.length; i++){ var m = matchTemplate(REWARD_TEMPLATE[i]); if(!m || m.h.deleted) return false; }
+  return true;
+}
+function applyRewardTemplate(){
+  var added = 0, restored = 0, updated = 0, kept = 0, order = maxOrder("day");
+  REWARD_TEMPLATE.forEach(function(t, i){
+    var m = matchTemplate(t), now = Date.now();
+    if(m && m.how !== "deleted"){
+      var h = m.h, changed = false;
+      if(t.counter && !h.counter){ h.counter = true; h.target = 1; changed = true; }
+      if(h.reward == null || h.reward === ""){ h.reward = 5; changed = true; }
+      normHabit(h, i);
+      if(changed){ h.updatedAt = now; updated++; } else kept++;
+      return;
+    }
+    order++;
+    if(m && m.how === "deleted"){
+      var d = m.h;
+      d.deleted = false; d.title = t.title; d.icon = t.icon; d.color = t.color; d.kind = "day";
+      d.counter = !!t.counter; d.reward = 5; d.target = 1; d.order = order; d.updatedAt = now;
+      normHabit(d, i); restored++; return;
+    }
+    S.habits.push(normHabit({
+      id:t.id, title:t.title, kind:"day", target:1, counter:!!t.counter, reward:5,
+      color:t.color, icon:t.icon, order:order, createdAt:todayISO(), updatedAt:now,
+      reminder:{on:false, time:"08:00", days:[1,2,3,4,5,6,7]}
+    }, i));
+    added++;
+  });
+  if(added || restored || updated) save();
+  return {added:added, restored:restored, updated:updated, kept:kept};
+}
+function templateToast(st){
+  if(!st.added && !st.restored && !st.updated) return "Belohnungskonto-Vorlage ist schon da.";
+  return "Belohnungskonto-Vorlage geladen. Bestehende Einträge bleiben.";
+}
+function rewardText(date){
+  date = date || UI.focus || UI.today;
+  var lines = [], sum = 0;
+  habitsOf("day").forEach(function(h){
+    var n = earnedUnits(h, date);
+    if(n <= 0) return;
+    var total = n * habitReward(h);
+    sum += total;
+    lines.push("- " + h.title + (n > 1 ? " ×" + n : "") + " (" + euro(total) + ")");
+  });
+  if(!lines.length){
+    return "Belohnungskonto " + date + ": " + (date === UI.today ? "Heute nichts eingetragen (0 €)." : "Nichts eingetragen (0 €).");
+  }
+  return ["Belohnungskonto " + date + ":"].concat(lines).concat([(date === UI.today ? "Summe heute: " : "Summe: ") + euro(sum)]).join("\n");
+}
 function daysLabel(days){ var d = (days || []).slice().sort(); if(d.length === 7) return "täglich"; if(d.join() === "1,2,3,4,5") return "Mo–Fr"; if(d.join() === "6,7") return "Sa, So"; return d.map(function(x){ return WD[x - 1]; }).join(", "); }
 
 /* ---------- Auswertung ---------- */
@@ -436,46 +578,82 @@ function columns(){
   return out;
 }
 function cellHTML(h, col){
-  var n = countOf(h.id, col.key), t = h.target, done = n >= t, p = Math.min(1, n / t);
+  var n = countOf(h.id, col.key), t = h.target, done = h.counter ? n > 0 : n >= t, p = t ? Math.min(1, n / t) : 0;
   var cls = "cell" + (done ? " done" : n > 0 ? " part" : "") + (col.now ? " now" : "");
-  var inner = done ? (t > 1 ? '<span class="cn">' + n + '</span>' : uic("check", "ck")) : n > 0 ? '<span class="fill" style="height:' + Math.round(p * 100) + '%"></span><span class="cn">' + n + '/' + t + '</span>' : (t > 1 ? '<span class="cn faint">0/' + t + '</span>' : '');
-  var lab = h.title + ", " + col.title + ": " + n + " von " + t;
+  var inner = h.counter ? (n > 0 ? '<span class="cn">' + n + '</span>' : '') : done ? (t > 1 ? '<span class="cn">' + n + '</span>' : uic("check", "ck")) : n > 0 ? '<span class="fill" style="height:' + Math.round(p * 100) + '%"></span><span class="cn">' + n + '/' + t + '</span>' : (t > 1 ? '<span class="cn faint">0/' + t + '</span>' : '');
+  var lab = h.title + ", " + col.title + ": " + (h.counter ? n + " Punkte, " + euro(n * habitReward(h)) : n + " von " + t);
   return '<button class="' + cls + '" data-cell data-id="' + esc(h.id) + '" data-key="' + col.key + '" style="--c:' + h.color + ';--cs:' + hexA(h.color, .28) + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '">' + inner + '</button>';
 }
 function rowHTML(h, cols){
   var st = streak(h), r = h.reminder && h.reminder.on;
-  var sub = esc(targetLabel(h)) + (st > 0 ? ' <span class="dot">·</span> ' + uic("flame", "mi") + st + (h.kind === "week" ? " Wo." : "") : "") + (r ? ' <span class="dot">·</span> ' + uic("bell", "mi") + h.reminder.time : "");
+  var sub = esc(targetLabel(h)) + ' <span class="dot">·</span> ' + esc(euro(habitReward(h))) + (h.counter ? " / Punkt" : "") + (st > 0 ? ' <span class="dot">·</span> ' + uic("flame", "mi") + st + (h.kind === "week" ? " Wo." : "") : "") + (r ? ' <span class="dot">·</span> ' + uic("bell", "mi") + h.reminder.time : "");
   return '<div class="hrow" data-hid="' + esc(h.id) + '" style="--c:' + h.color + '">' +
     '<div class="hhead"><button class="grip" data-grip aria-label="Verschieben (ziehen)" title="Ziehen zum Verschieben">' + uic("grip") + '</button>' +
     '<button class="hname" data-action="edit" data-id="' + esc(h.id) + '"><span class="hic" style="color:' + h.color + ';background:' + hexA(h.color, .16) + '">' + ic(h.icon) + '</span>' +
     '<span class="ht"><b>' + esc(h.title) + '</b><small>' + sub + '</small></span></button></div>' +
     '<div class="cells">' + cols.map(function(c){ return cellHTML(h, c); }).join("") + '</div></div>';
 }
+function copyBarHTML(){
+  var h = '<button class="btn primary block copybtn" data-action="copy-bot">' + uic("copy") + ' Für Bot kopieren</button>';
+  if(!templateReady()) h += '<button class="btn quiet block tplbtn" data-action="load-template">Belohnungskonto-Vorlage laden</button>';
+  return h;
+}
+function summaryBlock(date, stats){
+  var name = date === UI.today ? "Heute" : esc(fmtDate(date));
+  return '<div class="daynav"><button class="tb" data-action="day-prev" aria-label="Vorheriger Tag">' + uic("back") + '</button>' +
+    '<div class="sumlabel" id="reward-summary" data-euros="' + stats.euros + '" data-done="' + stats.done + '"><b>' + name + ': <span class="money">' + esc(euro(stats.euros)) + '</span> · ' + stats.done + ' erledigt</b>' +
+    (date !== UI.today ? '<button class="todaylink" data-action="day-today">Heute</button>' : '') +
+    '</div><button class="tb" data-action="day-next" aria-label="Nächster Tag"' + (date >= UI.today ? " disabled" : "") + '>' + uic("back", "flip") + '</button></div>';
+}
+function dayRowHTML(h, date){
+  var n = countOf(h.id, date), done = isDone(h, date), rate = euro(habitReward(h));
+  var sub = '<small class="' + (done ? "earned" : "") + '">' + esc(rate) + (h.counter ? " pro Punkt" : "") + '</small>';
+  var lab = h.title + (done ? ", erledigt, " : ", offen, ") + rate;
+  var inner = '<span class="hic" style="color:' + h.color + ';background:' + hexA(h.color, .16) + '">' + ic(h.icon) + '</span><span class="ht"><b>' + esc(h.title) + '</b>' + sub + '</span>';
+  var name = h.counter
+    ? '<div class="hname">' + inner + '</div>'
+    : '<button class="hname" data-action="toggle" data-id="' + esc(h.id) + '" data-key="' + esc(date) + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(lab) + '">' + inner + '</button>';
+  var edit = '<button class="editmini" data-action="edit" data-id="' + esc(h.id) + '" aria-label="' + esc(h.title) + ' bearbeiten" title="Bearbeiten">' + ic("pen") + '</button>';
+  var right;
+  if(h.counter){
+    right = '<div class="stepmini"><button data-action="cnt-dec" data-id="' + esc(h.id) + '" data-key="' + esc(date) + '" aria-label="' + esc(h.title) + ' verringern"' + (n <= 0 ? " disabled" : "") + '>−</button><b>' + n + '</b><button data-action="cnt-inc" data-id="' + esc(h.id) + '" data-key="' + esc(date) + '" aria-label="' + esc(h.title) + ' erhöhen"' + (n >= 999 ? " disabled" : "") + '>+</button></div>';
+  } else {
+    var mark = done ? uic("check", "ck") : (h.target > 1 && n > 0 ? '<span class="frac">' + n + "/" + h.target + "</span>" : "");
+    right = '<button class="tick' + (done ? " on" : "") + '" data-cell data-id="' + esc(h.id) + '" data-key="' + esc(date) + '" style="--c:' + h.color + '" aria-label="' + esc(lab) + '" aria-pressed="' + (done ? "true" : "false") + '">' + mark + "</button>";
+  }
+  return '<div class="hrow simple' + (done ? " hit" : "") + '" data-hid="' + esc(h.id) + '" style="--c:' + h.color + '">' +
+    '<div class="hhead"><button class="grip" data-grip aria-label="Verschieben (ziehen)" title="Ziehen zum Verschieben">' + uic("grip") + '</button>' +
+    name + '</div>' + edit + right + '</div>';
+}
+function dayViewHTML(){
+  var date = UI.focus || UI.today, hs = habitsOf("day"), stats = periodStats("day", date);
+  var h = '<div class="stickytop">' + summaryBlock(date, stats) + copyBarHTML() + '</div>';
+  if(!hs.length){
+    return h + '<div class="empty">' + ic("sprout", "big") + '<p>Noch keine Tages-Gewohnheiten.</p><button class="btn primary" data-action="new">' + uic("plus") + ' Gewohnheit hinzufügen</button></div>';
+  }
+  h += '<div id="list" class="list">' + hs.map(function(x){ return dayRowHTML(x, date); }).join("") + '</div>';
+  h += '<p class="hint">Tippen hakt ab · Stift bearbeitet · Zähler mit + und − · Griff ziehen sortiert</p>';
+  return h;
+}
+function weekViewHTML(){
+  var t = UI.today, hs = habitsOf("week"), cols = columns(), key = "W" + weekStart(t), stats = periodStats("week", key);
+  var h = '<div class="summary" id="reward-summary" data-euros="' + stats.euros + '" data-done="' + stats.done + '"><span><b>Diese Woche: <span class="money">' + esc(euro(stats.euros)) + '</span> · ' + stats.done + ' erledigt</b></span>' +
+    '<div class="bar"><i style="width:' + (stats.total ? Math.round(stats.done / stats.total * 100) : 0) + '%"></i></div></div>' + copyBarHTML();
+  if(!hs.length) return h + '<div class="empty small">Noch keine Wochen-Habits. Unter „Tag“ liegt das tägliche Belohnungskonto.</div>';
+  h += '<div class="ghead"><div class="gsp"></div><div class="cells">' + cols.map(function(c){ return '<div class="gl' + (c.now ? " now" : "") + '" title="' + esc(c.title) + '"><small>' + c.top + '</small><b>' + c.num + '</b></div>'; }).join("") + '</div></div>';
+  h += '<div id="list" class="list">' + hs.map(function(x){ return rowHTML(x, cols); }).join("") + '</div>';
+  h += '<p class="hint">' + ic("bulb", "mi") + 'Tippen = +1 · lange drücken = −1 · bei Ja/Nein setzt der nächste Tipp nach dem Ziel auf 0 · Reihenfolge per ' + uic("grip", "mi") + ' ziehen</p>';
+  return h;
+}
 function render(){
   applyTheme();
-  var t = UI.today;
-  $("#sub").textContent = longDate(t);
+  if(!UI.focus || UI.focus > UI.today) UI.focus = UI.today;
+  $("#sub").textContent = longDate(UI.mode === "day" ? UI.focus : UI.today);
   document.querySelectorAll("#seg [data-mode]").forEach(function(b){ var on = b.getAttribute("data-mode") === UI.mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.querySelector("i").textContent = habitsOf(b.getAttribute("data-mode")).length || ""; });
   document.querySelectorAll("[data-action=stats]").forEach(function(b){ b.classList.toggle("on", UI.view === "stats"); });
   var v = $("#view");
   if(UI.view === "stats"){ v.innerHTML = statsHTML(); return; }
-  var hs = habitsOf(UI.mode), cols = columns(), h = "";
-  if(!habitsOf().length){
-    v.innerHTML = '<div class="empty">' + ic("sprout", "big") + '<p>Noch keine Gewohnheiten. Tippe auf + um loszulegen.</p><button class="btn primary" data-action="new">' + uic("plus") + ' Gewohnheit hinzufügen</button></div>';
-    return;
-  }
-  var key = UI.mode === "week" ? "W" + weekStart(t) : t;
-  var done = hs.filter(function(x){ return isDone(x, key); }).length;
-  h += '<div class="summary"><span>' + (UI.mode === "week" ? "Diese Woche (KW " + kw(t) + ")" : "Heute") + '</span><b>' + done + ' von ' + hs.length + ' erledigt</b>' +
-    '<div class="bar"><i style="width:' + (hs.length ? Math.round(done / hs.length * 100) : 0) + '%"></i></div></div>';
-  if(!hs.length){
-    h += '<div class="empty small">' + (UI.mode === "week" ? "Noch keine Wochen-Habits. Tippe auf + und wähle „Wöchentlich“." : "Noch keine Tages-Habits. Tippe auf + und wähle „Täglich“.") + '</div>';
-    v.innerHTML = h; return;
-  }
-  h += '<div class="ghead"><div class="gsp"></div><div class="cells">' + cols.map(function(c){ return '<div class="gl' + (c.now ? " now" : "") + '" title="' + esc(c.title) + '"><small>' + c.top + '</small><b>' + c.num + '</b></div>'; }).join("") + '</div></div>';
-  h += '<div id="list" class="list">' + hs.map(function(x){ return rowHTML(x, cols); }).join("") + '</div>';
-  h += '<p class="hint">' + ic("bulb", "mi") + 'Tippen = +1 · ist das Ziel erreicht, setzt der nächste Tipp auf 0 · lange drücken = −1 · Reihenfolge per ' + uic("grip", "mi") + ' ziehen</p>';
-  v.innerHTML = h;
+  v.innerHTML = UI.mode === "day" ? dayViewHTML() : weekViewHTML();
 }
 function statsHTML(){
   var hs = habitsOf(UI.mode), wk = UI.mode === "week";
@@ -484,7 +662,7 @@ function statsHTML(){
   h += '<div class="stats">';
   hs.forEach(function(x){
     var a = rate(x, wk ? 4 : 7), b = rate(x, wk ? 12 : 30);
-    h += '<div class="srow" style="--c:' + x.color + '"><div class="shead"><span class="hic" style="color:' + x.color + ';background:' + hexA(x.color, .16) + '">' + ic(x.icon) + '</span><span class="ht"><b>' + esc(x.title) + '</b><small>' + esc(targetLabel(x)) + '</small></span></div>' +
+    h += '<div class="srow" style="--c:' + x.color + '"><div class="shead"><span class="hic" style="color:' + x.color + ';background:' + hexA(x.color, .16) + '">' + ic(x.icon) + '</span><span class="ht"><b>' + esc(x.title) + '</b><small>' + esc(targetLabel(x) + " · " + euro(habitReward(x)) + (x.counter ? " / Punkt" : "")) + '</small></span></div>' +
       '<div class="snums"><div><small>Serie</small><b>' + streak(x) + '</b><em>Rekord ' + bestStreak(x) + '</em></div>' +
       '<div><small>' + (wk ? "4 Wochen" : "7 Tage") + '</small><b>' + pct(a) + '</b><span class="bar"><i style="width:' + Math.round((a || 0) * 100) + '%"></i></span></div>' +
       '<div><small>' + (wk ? "12 Wochen" : "30 Tage") + '</small><b>' + pct(b) + '</b><span class="bar"><i style="width:' + Math.round((b || 0) * 100) + '%"></i></span></div></div></div>';
@@ -504,7 +682,7 @@ function habitSheet(id, kind){
   var h = id ? habitById(id) : null;
   var used = habitsOf().map(function(x){ return x.color; });
   var col = PALETTE.filter(function(c){ return used.indexOf(c) < 0; })[0] || PALETTE[habitsOf().length % PALETTE.length];
-  M = {type:"habit", id:h ? h.id : null, d:h ? JSON.parse(JSON.stringify(h)) : normHabit({title:"", kind:kind || UI.mode, target:1, color:col, icon:"check", reminder:{on:false, time:"08:00", days:[1,2,3,4,5,6,7]}}, 0)};
+  M = {type:"habit", id:h ? h.id : null, d:h ? JSON.parse(JSON.stringify(h)) : normHabit({title:"", kind:kind || UI.mode, target:1, reward:5, counter:false, color:col, icon:"check", reminder:{on:false, time:"08:00", days:[1,2,3,4,5,6,7]}}, 0)};
   if(!h) M.d.title = "";
   drawHabitSheet();
   setTimeout(function(){ var n = $("#f-name"); if(n && !h) n.focus(); }, 30);
@@ -513,6 +691,9 @@ function readHabitForm(){
   if(!M || M.type !== "habit") return;
   var n = $("#f-name"); if(n) M.d.title = n.value;
   var t = $("#f-target"); if(t) M.d.target = clampInt(t.value, 1, 99, 1);
+  var rw = $("#f-reward"); if(rw) M.d.reward = clampInt(rw.value, 0, 999, 5);
+  var fc = $("#f-counter"); if(fc) M.d.counter = !!fc.checked;
+  if(M.d.counter) M.d.target = 1;
   var tm = $("#f-time"); if(tm && validTime(tm.value)) M.d.reminder.time = tm.value;
 }
 function drawHabitSheet(){
@@ -520,7 +701,10 @@ function drawHabitSheet(){
   var h = '<div class="shtop"><h2>' + (edit ? "Gewohnheit bearbeiten" : "Neue Gewohnheit") + '</h2><button class="tb" data-action="close" aria-label="Schließen">' + uic("x") + '</button></div>';
   h += '<div class="preview"><span class="hic lg" style="color:' + d.color + ';background:' + hexA(d.color, .16) + '">' + ic(d.icon) + '</span><input id="f-name" class="inp" maxlength="80" placeholder="Name, z. B. 2 Liter Wasser" value="' + esc(d.title) + '" autocomplete="off"></div>';
   h += '<label class="lab">Typ</label><div class="seg2" id="f-kind"><button data-fkind="day" class="' + (d.kind === "day" ? "on" : "") + '">Täglich</button><button data-fkind="week" class="' + (d.kind === "week" ? "on" : "") + '">Wöchentlich</button></div>';
-  h += '<label class="lab" for="f-target">' + (d.kind === "week" ? "Wie oft pro Woche?" : "Wie oft pro Tag?") + '</label><div class="stepper"><button data-action="t-dec" aria-label="weniger">' + uic("minus") + '</button><input id="f-target" type="number" inputmode="numeric" min="1" max="99" value="' + d.target + '"><button data-action="t-inc" aria-label="mehr">' + uic("plus") + '</button><span class="muted small">' + (d.target > 1 ? "Erst nach " + d.target + " Tipps erfüllt" : "Ein Tipp = erfüllt") + '</span></div>';
+  h += '<label class="lab" for="f-reward">Belohnung pro Einheit</label><div class="stepper"><button data-action="r-dec" aria-label="Euro verringern">' + uic("minus") + '</button><input id="f-reward" type="number" inputmode="numeric" min="0" max="999" value="' + d.reward + '"><button data-action="r-inc" aria-label="Euro erhöhen">' + uic("plus") + '</button><span class="muted">€</span></div>';
+  h += '<label class="switch"><input type="checkbox" id="f-counter"' + (d.counter ? " checked" : "") + '><span class="sw"></span><span>Zähler, mehrfach pro ' + (d.kind === "week" ? "Woche" : "Tag") + ' (jeder Punkt ' + d.reward + ' €)</span></label>';
+  if(!d.counter) h += '<label class="lab" for="f-target">' + (d.kind === "week" ? "Wie oft pro Woche?" : "Wie oft pro Tag?") + '</label><div class="stepper"><button data-action="t-dec" aria-label="weniger">' + uic("minus") + '</button><input id="f-target" type="number" inputmode="numeric" min="1" max="99" value="' + d.target + '"><button data-action="t-inc" aria-label="mehr">' + uic("plus") + '</button><span class="muted small">' + (d.target > 1 ? "Erst nach " + d.target + " Tipps erfüllt · " + (d.target * d.reward) + " €" : "Ein Tipp = erfüllt · " + d.reward + " €") + '</span></div>';
+  else h += '<p class="note">Jeder Tipp zählt einen Punkt, beliebig oft. Ein Punkt = ' + d.reward + ' €.</p>';
   h += '<label class="lab">Farbe</label><div class="swatches">' + PALETTE.map(function(c){ return '<button data-color="' + c + '" class="' + (c === d.color ? "on" : "") + '" style="background:' + c + '" aria-label="Farbe ' + c + '"></button>'; }).join("") + '</div>';
   h += '<label class="lab">Symbol</label><div class="icons">' + ICON_NAMES.map(function(n){ return '<button data-icon="' + n + '" class="' + (n === d.icon ? "on" : "") + '" style="' + (n === d.icon ? "color:" + d.color + ";border-color:" + d.color + ";background:" + hexA(d.color, .14) : "") + '" aria-label="Symbol ' + n + '">' + ic(n) + '</button>'; }).join("") + '</div>';
   h += '<label class="lab">Erinnerung</label><label class="switch"><input type="checkbox" id="f-rem"' + (r.on ? " checked" : "") + '><span class="sw"></span><span>Erinnerung für diese Gewohnheit</span></label>';
@@ -542,7 +726,7 @@ function saveHabit(){
   var now = Date.now();
   if(M.id){
     var h = habitById(M.id); var kindChanged = h.kind !== d.kind;
-    ["title", "kind", "target", "color", "icon", "reminder"].forEach(function(k){ h[k] = d[k]; });
+    ["title", "kind", "target", "reward", "counter", "color", "icon", "reminder"].forEach(function(k){ h[k] = d[k]; });
     if(kindChanged) h.order = maxOrder(d.kind) + 1;
     h.updatedAt = now; toast("Gespeichert.");
   } else {
@@ -601,7 +785,7 @@ function localStamp(date, time, addMin){
 }
 function rrule(days){ return days.length === 7 ? "FREQ=DAILY" : "FREQ=WEEKLY;BYDAY=" + days.map(function(x){ return ICAL_WD[x - 1]; }).join(","); }
 function icsFile(events){
-  var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Entwicklung und Ziele//Habits 4//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Entwicklung und Ziele//Habits 5//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   var stamp = icsStamp(new Date());
   events.forEach(function(e){
     var start = nextDateFor(e.days, e.time);
@@ -674,7 +858,7 @@ function notify(n){
 }
 function tick(){
   var now = new Date(), d = toISO(now);
-  if(d !== UI.today){ UI.today = d; if(!M) render(); }
+  if(d !== UI.today){ var follow = UI.focus === UI.today; UI.today = d; if(follow || !UI.focus || UI.focus > d) UI.focus = d; if(!M) render(); }
   var due = dueReminders(now);
   due.forEach(function(n){ UI.fired[n.key] = d; notify(n); });
   if(due.length) saveUI();
@@ -714,6 +898,7 @@ function settingsSheet(){
   var nh = habitsOf().length, nc = S.counts.filter(function(c){ return !c.deleted && c.n > 0; }).length;
   var h = '<div class="shtop"><h2>Einstellungen</h2><button class="tb" data-action="close" aria-label="Schließen">' + uic("x") + '</button></div>';
   h += '<h3>Darstellung</h3><div class="seg2"><button data-theme-set="dark" class="' + (UI.theme === "dark" ? "on" : "") + '">Dunkel</button><button data-theme-set="light" class="' + (UI.theme === "light" ? "on" : "") + '">Hell</button></div>';
+  h += '<h3>Belohnungskonto</h3><p class="note">Neun tägliche Gewohnheiten zu je 5 €. Schon vorhandene Gewohnheiten und Einträge werden nicht gelöscht.</p><button class="btn block" data-action="load-template">Belohnungskonto-Vorlage laden</button>';
   h += '<h3>Mit dem Mentor auswerten</h3><p class="note">Kopiert eine Zusammenfassung (Gewohnheiten, letzte 7 Tage, Serien, Quoten). Einfach im Chat beim Mentor einfügen.</p><button class="btn block" data-action="mentor">' + uic("copy") + ' Für Mentor kopieren</button>';
   h += '<h3>Geräte abgleichen</h3><p class="note">Deine Daten liegen nur in diesem Browser. Für Handy und Computer: auf einem Gerät exportieren, Datei auf das andere bringen (z. B. Mail an dich selbst) und dort importieren. Beim Import wird zusammengeführt, pro Eintrag gewinnt die neuere Änderung.</p>';
   h += '<div class="stack"><button class="btn block" data-action="export">Export als Datei</button>' + (navigator.canShare ? '<button class="btn block" data-action="share">Teilen …</button>' : '') + '<button class="btn block" data-action="import">Datei importieren</button></div>';
@@ -748,6 +933,37 @@ function mentorText(){
   L.push("", "Heute noch offen: " + (o.day.length ? o.day.map(function(h){ return h.title; }).join(", ") : "nichts") + (o.week.length ? " · diese Woche offen: " + o.week.map(function(h){ return h.title; }).join(", ") : ""));
   if(S.settings.dailyTimes.length) L.push("Tageserinnerungen: " + S.settings.dailyTimes.join(", ") + " Uhr");
   return L.join("\n");
+}
+function copyReward(){
+  var txt = rewardText(UI.focus || UI.today);
+  var done = false, timer = null;
+  function showFallback(){
+    if(done) return;
+    done = true;
+    if(timer) clearTimeout(timer);
+    openSheet('<div class="shtop"><h2>Für Bot kopieren</h2><button class="tb" data-action="close" aria-label="Schließen">' + uic("x") + '</button></div><p class="note">Zwischenablage blockiert. Text ist markiert – kopieren und im Chat einfügen.</p><textarea class="inp ta short" id="copy-fallback" readonly>' + esc(txt) + '</textarea><div class="actions"><span class="grow"></span><button class="btn primary" data-action="copy-fallback">Markierten Text kopieren</button><button class="btn" data-action="close">Fertig</button></div>');
+    var ta = $("#copy-fallback"); if(ta){ ta.focus(); ta.select(); }
+  }
+  function ok(){
+    if(timer) clearTimeout(timer);
+    done = true;
+    if($("#copy-fallback")) closeSheet();
+    toast("Kopiert – jetzt im Chat einfügen");
+  }
+  if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+    timer = setTimeout(showFallback, 1200);
+    try {
+      navigator.clipboard.writeText(txt).then(ok, showFallback);
+    } catch(e) { showFallback(); }
+  } else showFallback();
+}
+function copyFallbackSelection(){
+  var ta = $("#copy-fallback"); if(!ta) return;
+  ta.focus(); ta.select();
+  var done = false;
+  try { done = document.execCommand("copy"); } catch(e) {}
+  if(done) toast("Kopiert – jetzt im Chat einfügen");
+  else toast("Bitte den Text manuell kopieren.");
 }
 function copyMentor(){
   var txt = mentorText();
@@ -863,6 +1079,17 @@ function act(a, el){
     case "del": deleteHabit(); break;
     case "t-inc": readHabitForm(); M.d.target = Math.min(99, M.d.target + 1); drawHabitSheet(); break;
     case "t-dec": readHabitForm(); M.d.target = Math.max(1, M.d.target - 1); drawHabitSheet(); break;
+    case "r-inc": readHabitForm(); M.d.reward = Math.min(999, (M.d.reward || 0) + 1); drawHabitSheet(); break;
+    case "r-dec": readHabitForm(); M.d.reward = Math.max(0, (M.d.reward || 0) - 1); drawHabitSheet(); break;
+    case "toggle": tapCount(el.getAttribute("data-id"), el.getAttribute("data-key")); render(); break;
+    case "cnt-inc": tapCount(el.getAttribute("data-id"), el.getAttribute("data-key")); render(); break;
+    case "cnt-dec": decCount(el.getAttribute("data-id"), el.getAttribute("data-key")); render(); break;
+    case "day-prev": UI.focus = addDays(UI.focus || UI.today, -1); render(); break;
+    case "day-next": if((UI.focus || UI.today) < UI.today){ UI.focus = addDays(UI.focus, 1); render(); } break;
+    case "day-today": UI.focus = UI.today; render(); break;
+    case "copy-bot": copyReward(); break;
+    case "copy-fallback": copyFallbackSelection(); break;
+    case "load-template": var st = applyRewardTemplate(); toast(templateToast(st)); render(); if(M && M.type === "settings") settingsSheet(); break;
     case "ics-habit": readHabitForm(); download("erinnerung-" + slug(M.d.title || "habit") + ".ics", icsHabit(M.d), "text/calendar"); toast("Kalender-Datei geladen. Öffne sie, um den Termin zu übernehmen."); break;
     case "ics-daily": download("tageserinnerung.ics", icsDaily(), "text/calendar"); toast("Kalender-Datei geladen. Öffne sie, um die Termine zu übernehmen."); break;
     case "remind": remindSheet(); break;
@@ -896,7 +1123,7 @@ function bind(){
   document.addEventListener("change", function(e){
     var t = e.target;
     if(t.id === "f-rem"){ readHabitForm(); M.d.reminder.on = t.checked; if(t.checked) askNotify(); drawHabitSheet(); return; }
-    if(t.id === "f-time" || t.id === "f-target"){ readHabitForm(); drawHabitSheet(); return; }
+    if(t.id === "f-time" || t.id === "f-target" || t.id === "f-reward" || t.id === "f-counter"){ readHabitForm(); drawHabitSheet(); return; }
     if(t.hasAttribute && t.hasAttribute("data-dtime")){ var old = t.getAttribute("data-dtime"); if(validTime(t.value)){ setDailyTimes(S.settings.dailyTimes.filter(function(x){ return x !== old; }).concat([t.value])); } remindSheet(); return; }
     if(t.id === "file" && t.files && t.files[0]){ doImportFile(t.files[0]); t.value = ""; }
   });
@@ -950,7 +1177,8 @@ window.__app = {
   state:function(){ return JSON.parse(JSON.stringify(S)); }, count:countOf, keyFor:function(id, d){ return keyFor(habitById(id), d); }, tap:tapCount,
   openHabits:openHabits, dueReminders:dueReminders, tick:tick, icsDaily:icsDaily, icsHabit:function(id){ return icsHabit(habitById(id)); },
   gcalDaily:function(t){ return gcalLink(dailyEvent(t)); }, mentorText:mentorText, mergeData:mergeData, exportPayload:exportPayload, migrate:migrate,
-  streak:function(id){ return streak(habitById(id)); }, rate:function(id, n){ return rate(habitById(id), n); }, reload:function(){ load(); render(); }, ui:function(){ return UI; }
+  streak:function(id){ return streak(habitById(id)); }, rate:function(id, n){ return rate(habitById(id), n); }, reload:function(){ load(); render(); }, ui:function(){ return UI; },
+  rewardText:rewardText, applyTemplate:applyRewardTemplate, templateReady:templateReady, periodStats:periodStats, euro:euro
 };
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
